@@ -83,19 +83,17 @@ Use with:  ./mash.sh -x 540 -y 2076 -t 11 -p 6
 
 | Flag | Meaning | Default |
 |------|---------|---------|
-| `-d` | Input device node | `/dev/input/event8` |
-| `-t` | Seconds to wait for a tap | `12` |
+| `-d` | Force input device node (skip auto-detect) | auto |
+| `-t` | Seconds to wait for a tap | `15` |
 | `-s` | ADB serial (multi-device) | — |
 
-> **Finding your touch device / scale.** This repo's default assumes the
-> touchscreen is `/dev/input/event8` and the digitizer is **4×** the screen
-> resolution. Yours may differ. To check:
-> ```bash
-> adb shell getevent -lp        # list devices; find the one with ABS_MT_POSITION_X/Y
-> adb shell wm size             # your display resolution
-> ```
-> `scale = digitizer_max / screen_pixels`. Edit `SCALE_X`/`SCALE_Y` and `DEV`
-> in `getcoord.sh` if your values differ.
+> **Auto-detection.** The script inspects `getevent -lp` and `wm size` to find
+> the touchscreen node, its raw range, and the digitizer-to-display scale by
+> itself, so it works across devices (e.g. a 1080×2400 phone with a 4× digitizer
+> on `event8`, or a 720×1600 device with a 1:1 digitizer on `event0`). It prints
+> what it detected before waiting for your tap. If detection ever picks the
+> wrong node, force it with `-d /dev/input/eventN` (the one named like
+> `*touch*`).
 >
 > Alternative: enable **Developer Options → Pointer location** for a live X/Y
 > overlay as you touch the screen.
