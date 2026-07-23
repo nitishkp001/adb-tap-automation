@@ -1,0 +1,8 @@
+# Debug artifacts captured during development — may contain personal info
+*.png
+*.log
+*.jpg
+*.jpeg
+
+# Raw/untrimmed source recording (only the trimmed demo.mp4 is tracked)
+WhatsApp Video*.mp4
